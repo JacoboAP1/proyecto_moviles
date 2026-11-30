@@ -17,7 +17,10 @@ web-build/
 ios
 android
 
-# env
+# env: las variables locales no se suben (usar .env.example como plantilla)
+.env
+.env.*
+!.env.example
 
 # macOS
 .DS_Store
