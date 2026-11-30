@@ -37,13 +37,22 @@ Ese script:
 
 Abrir la carpeta `oficiar/` en **IntelliJ IDEA**.
 
-En el archivo `src/main/resources/application.properties`, cambiar la password de MySQL por la tuya:
+Las claves **no** estan en el repositorio. `application.properties` lee cada valor de una variable de entorno, y en local esas variables salen del archivo `oficiar/.env`, que esta en `.gitignore` y nunca se sube a GitHub.
+
+1. Copiar `oficiar/.env.example` como `oficiar/.env`.
+2. Poner los valores reales: password de **tu** MySQL local, una clave `JWT_SECRET` de al menos 32 caracteres y las credenciales de Cloudinary (pedirlas al equipo; no se comparten por GitHub).
 
 ```properties
-spring.datasource.password=123456
+DB_URL=jdbc:mysql://localhost:3306/oficiar_db3
+DB_USERNAME=root
+DB_PASSWORD=tu_password_de_mysql
+JWT_SECRET=una_clave_larga_y_aleatoria
+CLOUDINARY_CLOUD_NAME=...
+CLOUDINARY_API_KEY=...
+CLOUDINARY_API_SECRET=...
 ```
 
-Reemplazar `123456` con la contraseña de **tu** MySQL local. Lo demas no se toca.
+En produccion (Render) estas mismas variables se configuran en **Environment** del servicio.
 
 ---
 
@@ -70,7 +79,13 @@ Esto instala todas las librerias del proyecto:
 
 ### 3.2 Configurar la IP del backend
 
-Crear (o editar) el archivo `.env` en la raiz de `my-expo-app/`:
+Copiar `my-expo-app/.env.example` como `my-expo-app/.env` (este archivo tampoco se sube a GitHub). Por defecto apunta al backend desplegado en Render:
+
+```
+EXPO_PUBLIC_API_URL=https://oficiar-backend-moviles.onrender.com/oficiar
+```
+
+Para usar el backend de tu computador, cambia la URL por tu IP local:
 
 ```
 EXPO_PUBLIC_API_URL=http://TU_IP_LOCAL:8080/oficiar
